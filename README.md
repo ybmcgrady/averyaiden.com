@@ -22,6 +22,14 @@ The website is connected to the `avery-aiden` Supabase project in US East. Its d
 
 Device stories do not automatically migrate to Supabase. Demo data can disappear when browser data is cleared; do not use the demo as the only copy of important memories.
 
+## Maintain the scheduled heartbeat
+
+The **Supabase Keep Alive** GitHub Actions workflow queries the `keep_alive` endpoint at 03:17, 11:17, and 19:17 UTC daily. It uses the `SUPABASE_PUBLISHABLE_KEY` repository secret and expects `[{"id":1}]`. Individual requests have timeouts and retry transient failures.
+
+GitHub can disable scheduled workflows in public repositories after 60 days without repository activity, even when scheduled runs succeed. If an inactivity warning arrives, review and update this workflow on `main`; changing its cron schedule also reactivates an inactivity-disabled schedule. If necessary, enable it with `gh workflow enable supabase-keepalive.yml`, then verify it with `gh workflow run supabase-keepalive.yml` and check the resulting run. Manual runs alone are not a permanent solution to the inactivity limit.
+
+See [GitHub's scheduled workflow documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). The heartbeat does not guarantee that a free Supabase project will never pause.
+
 ## Preview locally
 
 From the repository root:

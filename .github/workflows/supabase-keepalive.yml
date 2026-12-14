@@ -2,7 +2,8 @@ name: Supabase Keep Alive
 
 on:
   schedule:
-    - cron: "15 3,11,19 * * *"
+    # UTC, three times daily. See README for GitHub's inactivity limit.
+    - cron: "17 3,11,19 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +24,7 @@ jobs:
             exit 1
           fi
           response=$(curl --fail-with-body --silent --show-error --retry 2 \
+            --connect-timeout 10 --max-time 30 --retry-max-time 120 \
             "https://ncfcctawrmuhstufctwe.supabase.co/rest/v1/keep_alive?select=id&limit=1" \
             -H "apikey: $API_KEY")
           echo "$response"
